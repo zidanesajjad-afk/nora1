@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nora, My Valentine 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            background: linear-gradient(120deg, #ff758c, #ff7eb3);
+            color: white;
+            overflow: hidden;
+        }
+
+        #letterBox {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 600px;
+            background: rgba(0,0,0,0.3);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+
+        .line {
+            font-size: 24px;
+            margin: 15px 0;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 22px;
+            margin: 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes { background-color: #ff0055; color: white; }
+        #yes:hover { transform: scale(1.2) rotate(-5deg); }
+
+        #no { background-color: black; color: white; position: absolute; }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 20px;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        .confetti {
+            position: fixed;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="letterBox">
+        <div class="line">Dear Nora, 💖</div>
+        <div class="line">I don’t even know where to start…</div>
+        <div class="line">Every time I see you, my heart feels lighter and my days feel brighter.</div>
+        <div class="line">You make me laugh, you make me smile, and you make me want to be a better person every single day.</div>
+        <div class="line">There’s something magical about you… the way you care, the way you think, the way you make everything around you feel special.</div>
+        <div class="line">I’ve never met anyone like you, and I can’t imagine my life without you in it.</div>
+        <div class="line">So today, I have a question…</div>
+        <div class="line" id="finalLine">Will you be my Valentine? 💌</div>
+    </div>
+
+    <button class="btn" id="yes" style="display:none;" onclick="yesClicked()">YES 💕</button>
+    <button class="btn" id="no" style="display:none;" onmouseover="moveButton()">NO 😒</button>
+
+    <script>
+        const lines = document.querySelectorAll(".line");
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                line.style.animation = "fadeInUp 1s forwards";
+            }, index * 2000); // 2 seconds between lines
+        });
+
+        setTimeout(() => {
+            document.getElementById("yes").style.display = "inline-block";
+            document.getElementById("no").style.display = "inline-block";
+        }, lines.length * 2000);
+
+        let noCount = 0;
+
+        function moveButton() {
+            const button = document.getElementById("no");
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+            button.style.left = x + "px";
+            button.style.top = y + "px";
+            noCount++;
+            if(noCount > 3) alert("Noraaa 😭 You can’t escape YES 💕");
+        }
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <h1 style="margin-top:200px;">NORA SAID YESSSS 😭💖</h1>
+                <h2>I love you more than words can explain ❤️</h2>
+                <h2>Forever yours, Zaid 💍</h2>
+            `;
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            for(let i=0; i<200; i++){
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.innerText = "🎉";
+                confetti.style.left = Math.random()*100 + "vw";
+                confetti.style.top = Math.random()*100 + "vh";
+                confetti.style.fontSize = (Math.random()*30+10) + "px";
+                document.body.appendChild(confetti);
+                setTimeout(()=> confetti.remove(), 5000);
+            }
+        }
+
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.animationDuration = (Math.random()*3+2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    </script>
+</body>
+</html>
